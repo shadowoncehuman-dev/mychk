@@ -1,0 +1,45 @@
+{
+  "systemSetup": [
+    {
+      "name": "Install pip",
+      "command": "curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3 - --break-system-packages"
+    }
+  ],
+  "templateName": "custom",
+  "projectDependencies": [
+    {
+      "name": "Install Dependencies",
+      "command": "python3 -m pip install --break-system-packages -r requirements.txt"
+    }
+  ],
+  "codeChecks": [
+    {
+      "name": "Compile Python",
+      "command": "python3 -m compileall -q main.py checkers"
+    }
+  ],
+  "buildSteps": [],
+  "runStep": [
+    {
+      "name": "Run Bot",
+      "command": "PORT=4000 python3 main.py",
+      "port": "4000"
+    }
+  ],
+  "deploySteps": [],
+  "cleanupFiles": [
+    ".env",
+    ".ideavo/config",
+    ".ideavo/template",
+    "__pycache__",
+    "checkers/__pycache__",
+    "*.pyc"
+  ],
+  "packageManager": "pip",
+  "envPaths": [
+    {
+      "name": "default",
+      "path": ".env"
+    }
+  ]
+}
